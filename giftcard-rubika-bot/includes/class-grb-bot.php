@@ -688,15 +688,12 @@ class GRB_Bot {
     private static function show_numlookup_prompt( string $chat_id ): void {
         GRB_Database::set_state( $chat_id, 'awaiting_lookup_phone' );
 
-        $has_tc = trim( (string) get_option( 'grb_truecaller_token', '' ) ) !== '';
-        $extra  = $has_tc
-            ? "با استفاده از **Truecaller**، اسم و اطلاعات صاحب شماره نمایش داده می‌شود.\n\n"
-            : "";
-
         $msg = "**🔎 مزاحم‌یاب**\n"
              . "━━━━━━━━━━━━━━━━━━━━\n\n"
-             . $extra
-             . "شماره موردنظر را بفرستید:\n\n"
+             . "شماره موردنظر را بفرستید تا اطلاعات زیر نمایش داده شود:\n\n"
+             . "• 📡 اپراتور شماره\n"
+             . "• 🚨 تعداد گزارش مزاحم از کاربران\n"
+             . "• 🔗 لینک بررسی در GetContact\n\n"
              . "مثال:\n"
              . "`09123456789`  یا  `+989123456789`";
 
@@ -705,6 +702,62 @@ class GRB_Bot {
         ]);
 
         GRB_API::send_message_formatted( $chat_id, $msg, null, $kb );
+    }
+
+    /** تشخیص اپراتور از روی شماره بین‌المللی (بدون +) */
+    private static function iran_operator( string $phone ): string {
+        if ( strpos( $phone, '98' ) !== 0 ) return '';
+        $p = substr( $phone, 2, 3 );
+        $mci      = ['910','911','912','913','914','915','916','917','918','919','990','991','992','993','994'];
+        $irancell = ['900','901','902','903','904','905','930','933','935','936','937','938','939','941'];
+        $rightel  = ['920','921','922','923','932'];
+        if ( in_array( $p, $mci,      true ) ) return 'همراه اول 📶';
+        if ( in_array( $p, $irancell, true ) ) return 'ایرانسل 📶';
+        if ( in_array( $p, $rightel,  true ) ) return 'رایتل 📶';
+        return '';
+    }
+
+    /** جدول گزارش‌های اسپم داخلی */
+    private static function spam_table(): string {
+        global $wpdb; return $wpdb->prefix . 'grb_spam_numbers';
+    }
+
+    public static function maybe_install_spam_table(): void {
+        if ( get_option('grb_spam_db_ready') === '1' ) return;
+        global $wpdb;
+        $c = $wpdb->get_charset_collate();
+        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+        dbDelta( "CREATE TABLE IF NOT EXISTS " . self::spam_table() . " (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            phone VARCHAR(20) NOT NULL DEFAULT '',
+            reporter_chat_id VARCHAR(64) NOT NULL DEFAULT '',
+            spam_type VARCHAR(50) NOT NULL DEFAULT 'مزاحم',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY phone (phone),
+            UNIQUE KEY one_report (phone, reporter_chat_id)
+        ) $c;" );
+        update_option( 'grb_spam_db_ready', '1' );
+    }
+
+    /** تعداد گزارش‌های اسپم یک شماره */
+    private static function spam_report_count( string $phone ): int {
+        global $wpdb;
+        return (int) $wpdb->get_var( $wpdb->prepare(
+            "SELECT COUNT(*) FROM " . self::spam_table() . " WHERE phone=%s", $phone
+        ));
+    }
+
+    /** ثبت گزارش مزاحم توسط کاربر */
+    private static function spam_report_add( string $phone, string $chat_id ): bool {
+        global $wpdb;
+        $r = $wpdb->insert( self::spam_table(), [
+            'phone'           => $phone,
+            'reporter_chat_id'=> $chat_id,
+            'spam_type'       => 'مزاحم',
+            'created_at'      => current_time('mysql'),
+        ]);
+        return $r !== false;
     }
 
     /**
@@ -842,71 +895,89 @@ class GRB_Bot {
             return;
         }
 
-        $tg = 'https://t.me/+' . $phone;
-        $wa = 'https://wa.me/' . $phone;
+        self::maybe_install_spam_table();
+
+        $tg           = 'https://t.me/+' . $phone;
+        $wa           = 'https://wa.me/' . $phone;
+        $gc           = 'https://www.getcontact.com/en/search?phone_number=%2B' . $phone;
+        $operator     = self::iran_operator( $phone );
+        $report_count = self::spam_report_count( $phone );
+
+        // نتیجه Truecaller (اختیاری — فقط اگه توکن تنظیم شده)
+        $tc_info = '';
+        $tc = self::call_truecaller_api( $phone );
+        if ( $tc['ok'] && $tc['name'] !== '' ) {
+            $tc_info .= "👤 **نام (Truecaller):** {$tc['name']}\n";
+            if ( $tc['city'] )    $tc_info .= "📍 **شهر:** {$tc['city']}\n";
+            if ( $tc['country'] ) $tc_info .= "🌍 **کشور:** {$tc['country']}\n";
+            $sc = $tc['spam_score'];
+            if ( $sc >= 70 )      $tc_info .= "🚨 **اسپم Truecaller:** {$sc}/100\n";
+            elseif ( $sc >= 30 )  $tc_info .= "⚠️ **اسپم احتمالی:** {$sc}/100\n";
+        }
+
+        // وضعیت اسپم داخلی
+        if ( $report_count >= 10 ) {
+            $spam_status = "🚨 **مزاحم شناخته‌شده** ({$report_count} گزارش)";
+        } elseif ( $report_count >= 3 ) {
+            $spam_status = "⚠️ **احتمال مزاحم** ({$report_count} گزارش)";
+        } elseif ( $report_count >= 1 ) {
+            $spam_status = "🟡 {$report_count} گزارش مزاحم";
+        } else {
+            $spam_status = "✅ گزارشی ثبت نشده";
+        }
+
+        $msg = "**🔎 نتیجه‌ی بررسی شماره**\n"
+             . "━━━━━━━━━━━━━━━━━━━━\n\n"
+             . "📱 **شماره:** `+{$phone}`\n";
+        if ( $operator ) $msg .= "📡 **اپراتور:** {$operator}\n";
+        $msg .= $tc_info;
+        $msg .= "\n🗂 **وضعیت مزاحم:** {$spam_status}\n";
+
+        $report_btn  = GRB_API::inline_button( 'numlookup:report:' . $phone, '🚨 گزارش مزاحم' );
+        $other_btn   = GRB_API::inline_button( 'm:numlookup', '🔎 شماره دیگر' );
+        $back_btn    = GRB_API::inline_button( 'back:menu', '↩️ منوی اصلی' );
 
         $kb = GRB_API::inline_keypad([
-            [ GRB_API::inline_button('m:numlookup', '🔎 بررسی شماره‌ی دیگر') ],
-            [ GRB_API::inline_button('back:menu', '↩️ منوی اصلی') ],
+            [ $report_btn ],
+            [ $other_btn, $back_btn ],
         ]);
 
-        GRB_API::send_message( $chat_id, "⏳ در حال جستجو در پایگاه داده Truecaller..." );
+        GRB_API::send_message_formatted( $chat_id, $msg, null, null );
+        GRB_API::send_quoted_links(
+            $chat_id,
+            [
+                [ 'label' => '🔍 بررسی در GetContact', 'url' => $gc ],
+                [ 'label' => '📲 صفحه تلگرام شماره',   'url' => $tg ],
+                [ 'label' => '💬 صفحه واتساپ شماره',   'url' => $wa ],
+            ],
+            $kb,
+            null,
+            '',
+            'برای مشاهده لینک‌ها، قندشکن را روشن کنید.'
+        );
+    }
 
-        $tc = self::call_truecaller_api( $phone );
+    private static function handle_numlookup_report( string $chat_id, string $phone ): void {
+        self::maybe_install_spam_table();
+        $added = self::spam_report_add( $phone, $chat_id );
+        $count = self::spam_report_count( $phone );
 
-        if ( $tc['ok'] && $tc['name'] !== '' ) {
-            $name  = $tc['name'];
-            $city  = $tc['city'];
-            $cntry = $tc['country'];
-            $email = $tc['email'];
-            $score = $tc['spam_score'];
-            $stype = $tc['spam_type'];
-
-            if ( $score >= 70 ) {
-                $spam_line = "🚨 **مزاحم شناخته‌شده** — امتیاز اسپم: {$score}/100";
-            } elseif ( $score >= 30 ) {
-                $spam_line = "⚠️ **احتمال مزاحم** — امتیاز اسپم: {$score}/100";
-            } elseif ( $score > 0 ) {
-                $spam_line = "🟡 امتیاز اسپم: {$score}/100";
-            } else {
-                $spam_line = "✅ در لیست مزاحمین ثبت نشده";
-            }
-            if ( $stype ) $spam_line .= " ({$stype})";
-
-            $msg = "**🔎 نتیجه‌ی جستجوی Truecaller**\n"
-                 . "━━━━━━━━━━━━━━━━━━━━\n\n"
-                 . "📱 **شماره:** `+{$phone}`\n"
-                 . "👤 **نام:** {$name}\n";
-            if ( $city )  $msg .= "📍 **شهر:** {$city}\n";
-            if ( $cntry ) $msg .= "🌍 **کشور:** {$cntry}\n";
-            if ( $email ) $msg .= "📧 **ایمیل:** {$email}\n";
-            $msg .= "\n{$spam_line}\n\n🔗 **لینک‌های مستقیم:**";
-
-            GRB_API::send_message_formatted( $chat_id, $msg, null, null );
-            GRB_API::send_quoted_links(
-                $chat_id,
-                [
-                    [ 'label' => 'مشاهده صفحه تلگرام', 'url' => $tg ],
-                    [ 'label' => 'مشاهده صفحه واتساپ', 'url' => $wa ],
-                ],
-                $kb,
-                null,
-                '',
-                'برای مشاهده، قندشکن را روشن کنید.'
-            );
+        if ( $added ) {
+            $msg = "✅ گزارش شما برای شماره `+{$phone}` ثبت شد.\n"
+                 . "مجموع گزارش‌ها: **{$count} نفر**\n\nممنون از کمک شما!";
         } else {
-            GRB_API::send_quoted_links(
-                $chat_id,
-                [
-                    [ 'label' => 'مشاهده صفحه تلگرام مزاحم', 'url' => $tg ],
-                    [ 'label' => 'مشاهده صفحه واتساپ مزاحم', 'url' => $wa ],
-                ],
-                $kb,
-                null,
-                "شماره مورد نظر در Truecaller یافت نشد. می‌توانید تلگرام یا واتساپ این شماره را مشاهده کنید:",
-                "توجه: برای مشاهده این محتوا، لطفاً قندشکن خود را روشن کنید."
-            );
+            $msg = "⚠️ شما قبلاً این شماره را گزارش داده‌اید.\n"
+                 . "مجموع گزارش‌ها: **{$count} نفر**";
         }
+
+        GRB_API::send_message_formatted(
+            $chat_id, $msg,
+            GRB_API::inline_keypad([
+                [ GRB_API::inline_button('m:numlookup', '🔎 بررسی شماره دیگر') ],
+                [ GRB_API::inline_button('back:menu', '↩️ منوی اصلی') ],
+            ]),
+            null
+        );
     }
 
     private static function show_rubino_story_prompt( string $chat_id ): void {
@@ -2679,6 +2750,10 @@ class GRB_Bot {
             case $button_id === 'numlookup:cancel':
                 GRB_Database::set_state( $chat_id, 'idle' );
                 GRB_API::send_message( $chat_id, "✓ لغو شد.", null, self::main_reply_keyboard( $chat_id ) );
+                return;
+            case strpos( $button_id, 'numlookup:report:' ) === 0:
+                $rphone = substr( $button_id, strlen('numlookup:report:') );
+                self::handle_numlookup_report( $chat_id, $rphone );
                 return;
             case $button_id === 'rubino:post':
                 self::show_rubino_post_prompt( $chat_id );
