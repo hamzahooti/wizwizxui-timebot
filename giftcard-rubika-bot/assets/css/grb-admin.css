@@ -1,0 +1,1032 @@
+/**
+ * GRB Admin — استایل مدرن، سفید و واکنش‌گرا (هماهنگ کامل با قالب افزونه فروشگاه گیفت‌کارت)
+ * این فایل روی همه صفحات grb-* بارگذاری می‌شود.
+ * زبان طراحی: کارت‌های سفید، پس‌زمینه روشن #f8fafc، آبی #2563eb — دقیقاً مثل GCS
+ */
+
+/* ─── متغیرهای رنگی (یکسان با gcs admin.css) ─────────────────── */
+:root,
+.grb-admin-wrap,
+body.grb-admin-page {
+  --c-primary:   #2563eb;
+  --c-primary-h: #1d4ed8;
+  --c-primary-l: #eff6ff;
+  --c-success:   #16a34a;
+  --c-success-l: #dcfce7;
+  --c-warning:   #d97706;
+  --c-warning-l: #fef3c7;
+  --c-danger:    #dc2626;
+  --c-danger-l:  #fee2e2;
+  --c-purple:    #7c3aed;
+  --c-purple-l:  #ede9fe;
+  --c-cyan:      #0891b2;
+  --c-cyan-l:    #cffafe;
+
+  --c-bg:     #f8fafc;
+  --c-card:   #ffffff;
+  --c-border: #e2e8f0;
+  --c-text:   #0f172a;
+  --c-text-2: #475569;
+  --c-muted:  #94a3b8;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+  --shadow-lg: 0 10px 28px rgba(0,0,0,.12);
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+}
+
+/* ─── پایه صفحات GRB ─────────────────────────────────────────── */
+body.grb-admin-page #wpbody-content,
+body[class*="page_grb-"] #wpbody-content {
+  background: var(--c-bg, #f8fafc);
+}
+
+body.grb-admin-page #wpbody-content > .wrap,
+body[class*="page_grb-"] #wpbody-content > .wrap {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  color: var(--c-text);
+  line-height: 1.6;
+}
+
+.grb-admin-wrap *,
+.grb-admin-wrap *::before,
+.grb-admin-wrap *::after { box-sizing: border-box; }
+
+.grb-admin-wrap {
+  direction: rtl;
+  text-align: right;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  color: var(--c-text);
+  background: transparent;   /* پس‌زمینه روشن از #wpbody-content می‌آید */
+  min-height: auto;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  overflow: visible;
+  line-height: 1.6;
+}
+
+/* حذف افکت‌های تم تاریک قدیمی */
+.grb-admin-wrap::before,
+.grb-admin-wrap::after { content: none !important; display: none !important; }
+
+.grb-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 10px 50px;
+}
+
+/* ─── هدر صفحه (مثل gcs-page-head) ──────────────────────────── */
+.grb-header {
+  background: var(--c-card);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-border);
+  padding: 18px 22px;
+  margin: 16px 0 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.grb-header-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  background: var(--c-primary-l);
+  color: var(--c-primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: none;
+}
+.grb-header-title h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--c-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.grb-header-title span {
+  font-size: 12.5px;
+  color: var(--c-text-2);
+  display: block;
+  margin-top: 2px;
+}
+
+/* هدر فرعی صفحات */
+.grb-subpage-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.grb-subpage-header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--c-text);
+}
+
+/* ─── تب‌ها / فیلترها (pill مثل gcs-filter-btn) ─────────────── */
+.grb-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+  border: none;
+  background: transparent;
+}
+.grb-tabs::-webkit-scrollbar { display: none; }
+
+.grb-tab-btn {
+  background: #fff;
+  border: 1px solid var(--c-border);
+  color: var(--c-text-2);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all .15s;
+  box-shadow: none;
+}
+.grb-tab-btn:hover { background: var(--c-primary-l); color: var(--c-primary); border-color: var(--c-primary-l); }
+.grb-tab-btn.active {
+  background: var(--c-primary);
+  color: #fff;
+  border-color: var(--c-primary);
+  box-shadow: none;
+}
+.grb-tab-pane { display: none; }
+.grb-tab-pane.active { display: block; }
+
+/* ─── کارت‌های آماری (gcs-stat-card) ────────────────────────── */
+.grb-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.grb-stat-card {
+  background: var(--c-card);
+  border-radius: var(--r-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--c-border);
+  position: relative;
+  overflow: hidden;
+  transition: all .2s;
+}
+.grb-stat-card::before { content: none; }
+.grb-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--c-border);
+}
+.grb-stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: var(--c-primary-l);
+  color: var(--c-primary);
+  margin-bottom: 10px;
+}
+.grb-stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  color: var(--c-primary);
+  font-family: inherit;
+}
+.grb-stat-label {
+  font-size: 12px;
+  color: var(--c-text-2);
+  font-weight: 500;
+}
+.grb-stat-badge {
+  font-size: 11px;
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: var(--c-text-2);
+}
+.grb-stat-badge.up     { background: var(--c-success-l); color: var(--c-success); }
+.grb-stat-badge.warn   { background: var(--c-warning-l); color: var(--c-warning); }
+.grb-stat-badge.danger { background: var(--c-danger-l);  color: var(--c-danger); }
+
+/* رنگ‌بندی کارت آماری */
+.grb-stat-card.success .grb-stat-icon { background: var(--c-success-l); color: var(--c-success); }
+.grb-stat-card.success .grb-stat-value { color: var(--c-success); }
+.grb-stat-card.warning .grb-stat-icon { background: var(--c-warning-l); color: var(--c-warning); }
+.grb-stat-card.warning .grb-stat-value { color: var(--c-warning); }
+.grb-stat-card.danger .grb-stat-icon { background: var(--c-danger-l); color: var(--c-danger); }
+.grb-stat-card.danger .grb-stat-value { color: var(--c-danger); }
+.grb-stat-card.purple .grb-stat-icon { background: var(--c-purple-l); color: var(--c-purple); }
+.grb-stat-card.purple .grb-stat-value { color: var(--c-purple); }
+.grb-stat-card.cyan .grb-stat-icon { background: var(--c-cyan-l); color: var(--c-cyan); }
+.grb-stat-card.cyan .grb-stat-value { color: var(--c-cyan); }
+
+/* ─── پنل / کارت (gcs-card) ─────────────────────────────────── */
+.grb-panel {
+  background: var(--c-card);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.grb-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--c-border);
+  background: transparent;
+}
+.grb-panel-header h2,
+.grb-panel-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.grb-panel-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: var(--c-primary-l);
+  color: var(--c-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+.grb-panel-body { padding: 20px 22px; }
+
+/* ─── عنوان بخش ─────────────────────────────────────────────── */
+.grb-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--c-text);
+  margin: 22px 0 12px;
+}
+.grb-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--c-border);
+}
+
+/* ─── فرم‌ها (gcs-form) ─────────────────────────────────────── */
+.grb-field { margin-bottom: 16px; }
+.grb-field label {
+  display: block;
+  font-weight: 600;
+  color: var(--c-text);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.grb-field input[type="text"],
+.grb-field input[type="number"],
+.grb-field input[type="url"],
+.grb-field input[type="email"],
+.grb-field input[type="password"],
+.grb-field textarea,
+.grb-field select,
+.grb-admin-wrap input[type="text"].regular-text,
+.grb-admin-wrap input[type="text"].large-text,
+.grb-admin-wrap input.regular-text,
+.grb-admin-wrap textarea.large-text,
+.grb-admin-wrap select,
+body.grb-admin-page .wrap input[type="text"],
+body.grb-admin-page .wrap input[type="number"],
+body.grb-admin-page .wrap input[type="url"],
+body.grb-admin-page .wrap input[type="email"],
+body.grb-admin-page .wrap input[type="password"],
+body.grb-admin-page .wrap textarea,
+body.grb-admin-page .wrap select {
+  width: 100%;
+  max-width: 460px;
+  padding: 9px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--c-text);
+  background: #fff;
+  box-shadow: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.grb-field textarea,
+.grb-admin-wrap textarea.large-text { max-width: 100%; }
+
+.grb-field input:focus,
+.grb-field textarea:focus,
+.grb-field select:focus,
+.grb-admin-wrap input[type="text"].regular-text:focus,
+.grb-admin-wrap textarea.large-text:focus,
+.grb-admin-wrap input.regular-text:focus,
+.grb-admin-wrap select:focus,
+body.grb-admin-page .wrap input:focus,
+body.grb-admin-page .wrap textarea:focus,
+body.grb-admin-page .wrap select:focus {
+  outline: none;
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+.grb-field .description,
+.grb-admin-wrap p.description,
+body.grb-admin-page .wrap p.description {
+  font-size: 12px;
+  color: var(--c-text-2);
+  margin-top: 4px;
+  line-height: 1.7;
+}
+
+/* ردیف چک‌باکس */
+.grb-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: #fff;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.grb-checkbox-row:hover { background: var(--c-primary-l); border-color: #bfdbfe; }
+
+.grb-admin-wrap input[type="checkbox"],
+body.grb-admin-page .wrap input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--c-primary);
+  border-radius: 4px;
+  border: 1px solid var(--c-border);
+}
+
+/* ─── دکمه‌ها (gcs-btn) ─────────────────────────────────────── */
+.grb-btn,
+.grb-admin-wrap .button,
+.grb-admin-wrap .button-secondary,
+body.grb-admin-page .wrap .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--r-sm) !important;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid var(--c-border) !important;
+  font-family: inherit;
+  transition: all .15s;
+  white-space: nowrap;
+  background: #fff !important;
+  color: var(--c-text) !important;
+  height: auto !important;
+  line-height: 1.5 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.grb-btn:hover,
+.grb-admin-wrap .button:hover,
+body.grb-admin-page .wrap .button:hover {
+  background: #f8fafc !important;
+  transform: translateY(-1px);
+  color: var(--c-text) !important;
+}
+
+.grb-btn-primary,
+.grb-admin-wrap .button-primary,
+.grb-admin-wrap input[type="submit"].button-primary,
+.grb-admin-wrap #submit,
+body.grb-admin-page .wrap .button-primary,
+body.grb-admin-page .wrap input[type="submit"].button-primary {
+  background: var(--c-primary) !important;
+  color: #fff !important;
+  border-color: var(--c-primary) !important;
+}
+.grb-btn-primary:hover,
+.grb-admin-wrap .button-primary:hover,
+.grb-admin-wrap #submit:hover,
+body.grb-admin-page .wrap .button-primary:hover {
+  background: var(--c-primary-h) !important;
+  border-color: var(--c-primary-h) !important;
+  color: #fff !important;
+}
+
+.grb-btn-success {
+  background: var(--c-success) !important;
+  color: #fff !important;
+  border-color: var(--c-success) !important;
+}
+.grb-btn-success:hover { background: #15803d !important; color: #fff !important; }
+
+.grb-btn-danger {
+  background: var(--c-danger) !important;
+  color: #fff !important;
+  border-color: var(--c-danger) !important;
+}
+.grb-btn-danger:hover { background: #b91c1c !important; color: #fff !important; }
+
+.grb-btn-sm { padding: 5px 10px; font-size: 12px; }
+
+/* ─── جدول‌ها (gcs-table) ───────────────────────────────────── */
+.grb-table-wrap {
+  background: var(--c-card);
+  border-radius: var(--r-md);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.grb-table,
+.grb-admin-wrap .wp-list-table,
+.grb-admin-wrap table.widefat,
+body.grb-admin-page .wrap .wp-list-table,
+body.grb-admin-page .wrap table.widefat {
+  width: 100%;
+  border-collapse: collapse !important;
+  font-size: 13px;
+  background: var(--c-card) !important;
+  border: 1px solid var(--c-border) !important;
+  border-radius: var(--r-md) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.grb-table-wrap .grb-table,
+.grb-table-wrap table { border: none !important; box-shadow: none; border-radius: 0 !important; margin: 0; }
+
+.grb-table thead,
+.grb-admin-wrap .wp-list-table thead,
+.grb-admin-wrap table.widefat thead,
+body.grb-admin-page .wrap .wp-list-table thead,
+body.grb-admin-page .wrap table.widefat thead {
+  background: #f8fafc !important;
+}
+.grb-table th,
+.grb-admin-wrap .wp-list-table th,
+.grb-admin-wrap table.widefat th,
+body.grb-admin-page .wrap .wp-list-table th,
+body.grb-admin-page .wrap table.widefat th {
+  text-align: right;
+  font-weight: 700 !important;
+  color: var(--c-text-2) !important;
+  font-size: 12px !important;
+  padding: 12px 14px !important;
+  border-bottom: 2px solid var(--c-border) !important;
+  white-space: nowrap;
+  background: transparent;
+}
+.grb-table td,
+.grb-admin-wrap .wp-list-table td,
+.grb-admin-wrap table.widefat td,
+body.grb-admin-page .wrap .wp-list-table td,
+body.grb-admin-page .wrap table.widefat td {
+  padding: 12px 14px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  vertical-align: middle;
+  color: var(--c-text) !important;
+  font-size: 13px !important;
+  background: transparent !important;
+}
+.grb-table tbody tr:hover td,
+.grb-admin-wrap .wp-list-table tbody tr:hover td,
+.grb-admin-wrap table.widefat tbody tr:hover td,
+body.grb-admin-page .wrap .wp-list-table tbody tr:hover td {
+  background: #fafbfc !important;
+}
+.grb-table tr:last-child td,
+.grb-admin-wrap table.widefat tr:last-child td { border-bottom: none !important; }
+
+.grb-admin-wrap .wp-list-table .alternate,
+.grb-admin-wrap table.widefat .alternate,
+body.grb-admin-page .wrap .striped > tbody > :nth-child(odd) {
+  background: transparent !important;
+}
+
+.grb-mono,
+.grb-table .grb-mono {
+  font-family: Menlo, Consolas, monospace;
+  font-size: 12px;
+  direction: ltr;
+  display: inline-block;
+  color: var(--c-text-2);
+  background: #f1f5f9;
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+/* ─── بدج‌ها (gcs-badge) ────────────────────────────────────── */
+.grb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: none;
+}
+.grb-badge-blue   { background: var(--c-primary-l); color: var(--c-primary); }
+.grb-badge-green  { background: var(--c-success-l); color: var(--c-success); }
+.grb-badge-red    { background: var(--c-danger-l);  color: var(--c-danger); }
+.grb-badge-yellow { background: var(--c-warning-l); color: var(--c-warning); }
+.grb-badge-purple { background: var(--c-purple-l);  color: var(--c-purple); }
+.grb-badge-gray   { background: #f1f5f9;            color: var(--c-text-2); }
+
+/* ─── اعلان‌ها (gcs-alert) ──────────────────────────────────── */
+.grb-admin-wrap .notice,
+.grb-admin-wrap .updated,
+.grb-admin-wrap .error,
+body.grb-admin-page .wrap .notice,
+body.grb-admin-page #wpbody-content .notice {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-right: 4px solid var(--c-primary);
+  border-left: none;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-sm);
+  margin: 0 0 14px;
+  padding: 4px 14px;
+  color: var(--c-text);
+}
+.grb-admin-wrap .notice-success, .grb-admin-wrap .updated,
+body.grb-admin-page .notice-success {
+  background: var(--c-success-l); border-color: var(--c-success-l); border-right-color: var(--c-success); color: #15803d;
+}
+.grb-admin-wrap .notice-error, .grb-admin-wrap .error,
+body.grb-admin-page .notice-error {
+  background: var(--c-danger-l); border-color: var(--c-danger-l); border-right-color: var(--c-danger); color: #991b1b;
+}
+.grb-admin-wrap .notice-info,
+body.grb-admin-page .notice-info {
+  background: var(--c-primary-l); border-color: var(--c-primary-l); border-right-color: var(--c-primary); color: #1e40af;
+}
+.grb-admin-wrap .notice-warning,
+body.grb-admin-page .notice-warning {
+  background: var(--c-warning-l); border-color: var(--c-warning-l); border-right-color: var(--c-warning); color: #92400e;
+}
+.grb-admin-wrap .notice p,
+.grb-admin-wrap .updated p,
+.grb-admin-wrap .error p { color: inherit; font-size: 13.5px; }
+.grb-admin-wrap .notice-dismiss { color: inherit !important; opacity: .5; }
+.grb-admin-wrap .notice-dismiss:hover { opacity: 1; }
+
+/* ─── form-table وردپرس → کارت سفید (مثل gcs-card) ──────────── */
+.grb-admin-wrap .form-table,
+body.grb-admin-page .wrap .form-table {
+  background: var(--c-card, #fff);
+  border: 1px solid var(--c-border, #e2e8f0);
+  border-radius: var(--r-lg, 16px);
+  box-shadow: var(--shadow-sm);
+  padding: 6px 22px;
+  margin: 0 0 20px;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.grb-admin-wrap .form-table th,
+body.grb-admin-page .wrap .form-table th {
+  font-weight: 600 !important;
+  color: var(--c-text) !important;
+  font-size: 14px;
+  padding: 16px 0 16px 20px;
+}
+.grb-admin-wrap .form-table td,
+body.grb-admin-page .wrap .form-table td { padding: 14px 0; }
+.grb-admin-wrap .form-table tr th,
+.grb-admin-wrap .form-table tr td,
+body.grb-admin-page .wrap .form-table tr th,
+body.grb-admin-page .wrap .form-table tr td { border-bottom: 1px solid #f1f5f9; }
+.grb-admin-wrap .form-table tr:last-child th,
+.grb-admin-wrap .form-table tr:last-child td,
+body.grb-admin-page .wrap .form-table tr:last-child th,
+body.grb-admin-page .wrap .form-table tr:last-child td { border-bottom: none; }
+
+/* فرم‌تیبل داخل پنل/کارت موجود → بدون کارت دوبل */
+.grb-panel .form-table,
+.grb-admin-wrap .grb-panel-body .form-table {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ─── کد / مونو بلاک ────────────────────────────────────────── */
+.grb-code {
+  font-family: Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  direction: ltr;
+  text-align: left;
+  background: #f8fafc;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  color: var(--c-text-2);
+  overflow-x: auto;
+  word-break: break-all;
+}
+
+.grb-divider {
+  height: 1px;
+  background: var(--c-border);
+  margin: 22px 0;
+  border: none;
+}
+
+/* ─── وضعیت وب‌هوک ──────────────────────────────────────────── */
+.grb-webhook-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: var(--c-text-2);
+}
+.grb-webhook-status .dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--c-muted);
+}
+.grb-webhook-status.ok   { background: var(--c-success-l); color: var(--c-success); }
+.grb-webhook-status.ok .dot   { background: var(--c-success); box-shadow: none; animation: grb-pulse 2s ease infinite; }
+.grb-webhook-status.err  { background: var(--c-danger-l); color: var(--c-danger); }
+.grb-webhook-status.err .dot  { background: var(--c-danger); box-shadow: none; }
+.grb-webhook-status.warn { background: var(--c-warning-l); color: var(--c-warning); }
+.grb-webhook-status.warn .dot { background: var(--c-warning); box-shadow: none; }
+
+@keyframes grb-pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+.grb-loading { animation: grb-pulse 1.5s ease infinite; }
+
+/* ─── آمار خطی ──────────────────────────────────────────────── */
+.grb-inline-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.grb-inline-stat {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: 10px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.grb-inline-stat .val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--c-primary);
+}
+.grb-inline-stat .lbl {
+  font-size: 11.5px;
+  color: var(--c-text-2);
+}
+
+/* ─── عناوین داخل grb-admin-wrap ────────────────────────────── */
+.grb-admin-wrap h1.wp-heading-inline,
+.grb-admin-wrap h2.title,
+.grb-admin-wrap h2,
+.grb-admin-wrap h3 {
+  color: var(--c-text);
+  font-weight: 700;
+}
+.grb-admin-wrap .wrap h1 { color: var(--c-text); }
+
+/* nav-tab وردپرس → pill سفید */
+.grb-admin-wrap .nav-tab-wrapper,
+body.grb-admin-page .wrap .nav-tab-wrapper {
+  border-bottom: none;
+  padding: 0;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.grb-admin-wrap .nav-tab,
+body.grb-admin-page .wrap .nav-tab {
+  background: #fff;
+  border: 1px solid var(--c-border);
+  color: var(--c-text-2);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin: 0;
+  float: none;
+  transition: all .15s;
+}
+.grb-admin-wrap .nav-tab:hover,
+body.grb-admin-page .wrap .nav-tab:hover { background: var(--c-primary-l); color: var(--c-primary); }
+.grb-admin-wrap .nav-tab-active,
+.grb-admin-wrap .nav-tab-active:hover,
+body.grb-admin-page .wrap .nav-tab-active {
+  background: var(--c-primary);
+  color: #fff;
+  border-color: var(--c-primary);
+}
+
+/* ─── اسکرول‌بار ────────────────────────────────────────────── */
+.grb-admin-wrap ::-webkit-scrollbar { width: 8px; height: 8px; }
+.grb-admin-wrap ::-webkit-scrollbar-track { background: transparent; }
+.grb-admin-wrap ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+.grb-admin-wrap ::-webkit-scrollbar-thumb:hover { background: var(--c-muted); }
+
+/* ─── pagination / tablenav ─────────────────────────────────── */
+.grb-admin-wrap .tablenav { background: transparent; padding: 8px 0; height: auto; }
+.grb-admin-wrap .tablenav .displaying-num { color: var(--c-text-2); font-size: 12.5px; }
+.grb-admin-wrap .page-numbers,
+.grb-admin-wrap .pagination-links a,
+.grb-admin-wrap .pagination-links span {
+  background: #fff;
+  border: 1px solid var(--c-border);
+  color: var(--c-text-2);
+  border-radius: var(--r-sm);
+  padding: 4px 10px;
+  text-decoration: none;
+  font-size: 12.5px;
+}
+.grb-admin-wrap .page-numbers:hover,
+.grb-admin-wrap .pagination-links a:hover { background: var(--c-primary-l); color: var(--c-primary); }
+.grb-admin-wrap .page-numbers.current { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
+
+/* ─── postbox / spinner ─────────────────────────────────────── */
+.grb-admin-wrap .postbox {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
+.grb-admin-wrap .postbox .hndle { color: var(--c-text); border-bottom: 1px solid var(--c-border); }
+
+/* رفع باکس تیره قدیمی داخل تنظیمات */
+.grb-admin-wrap [style*="background:#1b1f2a"] {
+  background: #f8fafc !important;
+  border-color: var(--c-border) !important;
+  color: var(--c-text) !important;
+}
+
+/* جهت‌دهی ورودی‌ها */
+.grb-admin-wrap textarea { direction: rtl !important; }
+.grb-admin-wrap input.ltr,
+.grb-admin-wrap textarea.ltr,
+.grb-admin-wrap input[dir=ltr] { direction: ltr !important; }
+.grb-admin-wrap select option { background: #fff; color: var(--c-text); }
+
+/* ════════════════════════════════════════════════════════════
+   نوار ناوبری یکپارچه بالای همه صفحات GRB (هدر اپلیکیشنی)
+   ════════════════════════════════════════════════════════════ */
+.grb-topnav {
+  direction: rtl;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  background: var(--c-card, #fff);
+  border-bottom: 1px solid var(--c-border, #e2e8f0);
+  padding: 0 20px;
+  margin-left: 0;
+}
+.grb-topnav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0 10px;
+}
+.grb-topnav-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--c-primary-l, #eff6ff);
+  color: var(--c-primary, #2563eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex: 0 0 auto;
+}
+.grb-topnav-brand .t {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--c-text, #0f172a);
+  line-height: 1.3;
+}
+.grb-topnav-brand .s {
+  font-size: 11px;
+  color: var(--c-muted, #94a3b8);
+  font-weight: 500;
+}
+.grb-topnav-groups {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.grb-topnav-groups::-webkit-scrollbar { display: none; }
+.grb-topnav-groups a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text-2, #475569);
+  text-decoration: none;
+  border-bottom: 2.5px solid transparent;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s;
+}
+.grb-topnav-groups a:hover { color: var(--c-primary, #2563eb); }
+.grb-topnav-groups a.active {
+  color: var(--c-primary, #2563eb);
+  border-bottom-color: var(--c-primary, #2563eb);
+}
+
+/* ردیف دوم: pill های صفحات گروه فعال */
+.grb-subnav {
+  direction: rtl;
+  font-family: inherit;
+  background: transparent;
+  padding: 14px 20px 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.grb-subnav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  border: 1px solid var(--c-border, #e2e8f0);
+  color: var(--c-text-2, #475569);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.grb-subnav a:hover { background: var(--c-primary-l, #eff6ff); color: var(--c-primary, #2563eb); }
+.grb-subnav a.active {
+  background: var(--c-primary, #2563eb);
+  color: #fff;
+  border-color: var(--c-primary, #2563eb);
+}
+
+/* ════════════════════════════════════════════════════════════
+   استایل تطبیقی برای صفحات GRB که از .wrap ساده استفاده می‌کنند
+   (مدیریت گروه‌ها، هوش مصنوعی و…) — مثل بخش تطبیقی gcs
+   ════════════════════════════════════════════════════════════ */
+body.grb-admin-page .wrap > h1,
+body[class*="page_grb-"] .wrap > h1 {
+  background: #fff;
+  border: 1px solid var(--c-border, #e2e8f0);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin: 16px 0 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--c-text, #0f172a);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+body.grb-admin-page .wrap > h2,
+body.grb-admin-page .wrap > h3 {
+  color: var(--c-text, #0f172a);
+  margin: 20px 0 12px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* کارت‌های inline سفید قدیمی، گوشه گرد بگیرند */
+body.grb-admin-page .wrap > div[style*="background:#fff"],
+body.grb-admin-page .wrap > form > div[style*="background:#fff"],
+.grb-inner > div[style*="background:#fff"],
+.grb-inner > form > div[style*="background:#fff"],
+.grb-inner div[style*="background:#fff"] {
+  border-radius: 16px !important;
+  border: 1px solid var(--c-border) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* ─── واکنش‌گرا ──────────────────────────────────────────────── */
+@media (max-width: 782px) {
+  .grb-inner { padding: 12px 4px 40px; }
+
+  .grb-header {
+    padding: 14px 16px;
+    flex-direction: row;
+  }
+  .grb-header-title h1 { font-size: 16px; }
+
+  .grb-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .grb-stat-card { padding: 14px; }
+  .grb-stat-icon { width: 30px; height: 30px; font-size: 15px; }
+  .grb-stat-value { font-size: 22px; }
+  .grb-stat-label { font-size: 11px; }
+
+  .grb-panel-header { padding: 13px 16px; }
+  .grb-panel-header h2, .grb-panel-header h3 { font-size: 14.5px; }
+  .grb-panel-body { padding: 16px; }
+
+  .grb-field input[type="text"],
+  .grb-field input[type="number"],
+  .grb-field input[type="url"],
+  .grb-field input[type="password"],
+  .grb-field select,
+  .grb-admin-wrap input.regular-text,
+  .grb-admin-wrap select { max-width: 100%; }
+
+  .grb-table th, .grb-table td,
+  .grb-admin-wrap .wp-list-table th,
+  .grb-admin-wrap .wp-list-table td { padding: 10px !important; font-size: 12.5px !important; }
+
+  .grb-topnav { padding: 0 12px; }
+  .grb-subnav { padding: 12px 12px 0; }
+  .grb-topnav-groups a { padding: 9px 11px; font-size: 12px; }
+
+  body.grb-admin-page .wrap > h1 { font-size: 16px; padding: 14px 16px; }
+
+  body.grb-admin-page .wrap .form-table th {
+    width: 100% !important;
+    display: block;
+    padding: 12px 0 4px !important;
+  }
+  body.grb-admin-page .wrap .form-table td { display: block; padding: 0 0 14px !important; }
+  body.grb-admin-page .wrap .regular-text,
+  body.grb-admin-page .wrap .large-text { width: 100% !important; max-width: 100% !important; }
+}
+
+@media (max-width: 480px) {
+  .grb-stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grb-stat-card { padding: 12px 10px; }
+  .grb-stat-value { font-size: 20px; }
+  .grb-stat-icon { display: none; }
+
+  .grb-panel-body { padding: 14px 12px; }
+  .grb-header { padding: 12px 14px; }
+  .grb-header-icon { width: 38px; height: 38px; font-size: 18px; }
+  .grb-header-title h1 { font-size: 15px; }
+
+  .grb-btn, .grb-admin-wrap .button { padding: 8px 12px; font-size: 12.5px; }
+  body.grb-admin-page .wrap > h1 { font-size: 15px; }
+}
+
+/* ─── هدر صفحه‌های فرعی (کانتینر مستقل، هم‌تراز با محتوا) ───── */
+.grb-inner--head { padding-bottom: 0 !important; }
+.grb-inner--head .grb-header { margin-bottom: 0; }
+.grb-inner--head + .grb-admin-wrap .grb-inner,
+.grb-admin-wrap + .grb-admin-wrap .grb-inner { padding-top: 14px; }
+
+/* ─── پنهان‌سازی زیرمنوهای فرعی از منوی کناری وردپرس ───────────
+   این آیتم‌ها همچنان ثبت‌شده‌اند (دسترسی صفحه حفظ می‌شود) ولی
+   در سایدبار نمایش داده نمی‌شوند؛ از طریق تب‌های بالای صفحه باز می‌شوند. */
+#adminmenu .grb-hidden-submenu { display: none !important; }
